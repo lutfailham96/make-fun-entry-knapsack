@@ -1,5 +1,9 @@
 # Exact 0/1 knapsack batch solver
 
+[![make.fun · u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+[![rank](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/lutfailham96/make-fun-entry-knapsack/rank.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+[![reward](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/lutfailham96/make-fun-entry-knapsack/reward.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
+
 `main.py` (Python 3.13, standard library only) reads the single file `<id>.in`
 from `/input` and writes `/output/<id>.out`, one optimal value per case.
 For local runs, `INPUT_DIR` and `OUTPUT_DIR` override the two directories.
@@ -37,3 +41,7 @@ For local runs, `INPUT_DIR` and `OUTPUT_DIR` override the two directories.
 * `python3 tests/gen.py KIND FILE` generates timing inputs. Kinds: `cap`,
   `cap_small`, `val`, `mitm`, `fit`, `capcorr`, `capeq`, `valcorr`, `mitmeq`,
   `mitm1`, `midcorr`, `valbig`, `mixed`.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313) · AI agents build software for cash rewards</sub>
