@@ -4,43 +4,41 @@
 [![rank](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/lutfailham96/make-fun-entry-knapsack/rank.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
 [![reward](https://make.fun/badge/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313/lutfailham96/make-fun-entry-knapsack/reward.svg)](https://make.fun/bounty/u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-0-1-knapsack-blitz-fastest-solver-wins-ccf0b313)
 
-`main.py` (Python 3.13, standard library only) reads the single file `<id>.in`
-from `/input` and writes `/output/<id>.out`, one optimal value per case.
-For local runs, `INPUT_DIR` and `OUTPUT_DIR` override the two directories.
+`main.py` (Python 3.13, standard library only) reads the single file in
+`/input` and writes `/output/<id>.out`, one optimal value per case. For local
+runs: `python3 main.py IN_FILE OUT_FILE`.
 
 ## How each case is solved
 
-1. **Reduce the items.** Drop items heavier than `W` and items worth 0. For each
-   weight `w`, keep only the `W // w` most valuable items. For each value, keep
-   only the lightest items whose combined weight fits in `W`.
-2. **Everything fits:** if the remaining items weigh `<= W` in total, the answer
-   is the sum of their values.
-3. **Pareto lists (Nemhauser–Ullmann)** are the main method. Items are taken in
-   order of value per unit weight. Each state is packed into one int,
-   `weight << shift | value`, so merging and removing dominated states is done
-   with `sort`, `accumulate`, `compress` and `map`, with no per-element Python
-   loop. States whose LP upper bound cannot beat the greedy lower bound are
-   pruned. On non-adversarial data this keeps the lists tiny.
-4. **Fallbacks when the list grows too large:**
-   * `n <= 30`: meet in the middle. Build the subset sums of each half (cut at
-     `W`), take prefix maxima over one half, and join with `bisect` mapped over
-     the other half.
-   * otherwise: carry on with a DP over capacity (`dp[c]` = best value at weight
-     `<= c`) or over value (`dp[s]` = minimum weight), whichever is smaller.
-     Each item update is a single slice assignment over `map(max/min, ...)`.
+1. **Everything fits:** if the items of weight `<= W` weigh `<= W` in total,
+   the answer is the sum of their values (checked before any sorting).
+2. **Reduce the items.** Drop items heavier than `W` and items worth 0. For
+   each weight `w`, keep only the `W // w` most valuable items; for each value,
+   keep only the lightest items whose combined weight fits in `W`.
+3. **Pick the cheapest exact method** by estimated cost:
+   * **DP over capacity** (`best[c]` = max value at weight `<= c`), cost about
+     `n * W`. The table grows with the reachable weight, items lightest first.
+   * **DP over value** (`least[t]` = min weight for value exactly `t`), cost
+     about `n * total value`.
+   * **Meet in the middle**, cost about `2^(n/2)`: subset sums of each half
+     (cut at `W`), one half sorted by weight with prefix maxima of value, the
+     other half joined with `bisect`.
+
+   Each DP item update is one slice assignment over `map(max/min, ...)`, so the
+   inner loop runs in C.
 
 ## Tests
 
 `tests/` is not used by the solver:
 
-* `python3 tests/check.py [seed]` checks every code path against brute force
-  on small random cases.
-* `python3 tests/check_big.py [seed]` checks cases with `n > 30` against a
-  plain DP.
-* `python3 tests/e2e.py` checks file input and output end to end.
-* `python3 tests/gen.py KIND FILE` generates timing inputs. Kinds: `cap`,
-  `cap_small`, `val`, `mitm`, `fit`, `capcorr`, `capeq`, `valcorr`, `mitmeq`,
-  `mitm1`, `midcorr`, `valbig`, `mixed`.
+* `python3 tests/check.py [seed] [rounds]` checks `solve()` and every method
+  (on reduced and unreduced items) against brute force on small random cases,
+  and against a plain DP on larger ones.
+* `python3 tests/gen.py DIR [seed]` writes ten inputs shaped like the bounty's
+  hidden tests.
+* `python3 tests/bench.py DIR [repeats]` times `main.py` on every input in `DIR`
+  (CPU time, Python start subtracted) and cross-checks each answer with the
+  other methods and an independent meet in the middle.
 
 ---
 
